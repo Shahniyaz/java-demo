@@ -1,18 +1,16 @@
-
 services:
   app:
     build: .
     ports:
-      - "8091:8080"
-    #volumes:
-       #- .:/app
-         
+      - "8092:8080"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment:
       SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/demo?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
       SPRING_DATASOURCE_USERNAME: root
       SPRING_DATASOURCE_PASSWORD: root  
+
   db:
     image: mysql:8.0
     environment:
@@ -20,3 +18,8 @@ services:
       MYSQL_DATABASE: demo
     ports:
       - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5

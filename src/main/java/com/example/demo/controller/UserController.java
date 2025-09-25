@@ -22,6 +22,7 @@ public class UserController {
     // Create user
     @PostMapping
     public User create(@RequestBody User user) {
+        System.out.println("khan");
         return service.createUser(user);
     }
 
